@@ -1,0 +1,57 @@
+/*
+ * sr04.c
+ *
+ *  Created on: Jan 31, 2026
+ *      Author: min
+ */
+
+uint16_t IC_Value1 = 0;
+uint16_t IC_Value2 = 0;
+uint16_t echoTime = 0;
+uint8_t captureFlag = 0;
+uint8_t distance = 0;
+
+void sr04_trig(void)
+{
+	HAL_GPIO_WritePin(SR_04_TRIG_GPIO_Port, SR_04_TRIG_Pin, 0);
+	HAL_Delay(1);
+	HAL_GPIO_WritePin(SR_04_TRIG_GPIO_Port, SR_04_TRIG_Pin, 1);
+	HAL_Delay(10);
+	HAL_GPIO_WritePin(SR_04_TRIG_GPIO_Port, SR_04_TRIG_Pin, 0);
+	__HAL_TIM_ENABLE_IT(&htim3, TIM_IT_CC1);
+}
+
+void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
+{
+  if(htim->Channel == HAL_TIM_ACTIVE_CHANNEL_1)
+  {
+    if(captureFlag == 0)  // 아직 캡처를 안했다면
+    {
+      IC_Value1 = HAL_TIM_ReadCapturedValue(&htim3, TIM_CHANNEL_1);
+      captureFlag = 1;    // 캡처 했음 !!!
+      // 캡처에 대한 극성을 라이징에서 폴링으로 바꿈
+      __HAL_TIM_SET_CAPTUREPOLARITY(&htim3, TIM_CHANNEL_1, TIM_INPUTCHANNELPOLARITY_FALLING);
+    }
+    else if(captureFlag == 1) // 캡처를 했다면
+    {
+      IC_Value2 = HAL_TIM_ReadCapturedValue(&htim3, TIM_CHANNEL_1);
+      __HAL_TIM_SET_COUNTER(&htim3, 0);
+
+      if(IC_Value2 > IC_Value1)
+      {
+        echoTime = IC_Value2 - IC_Value1;
+      }
+      else if(IC_Value1 > IC_Value2)
+      {
+        echoTime = (0xffff - IC_Value1) + IC_Value2;
+      }
+      distance = echoTime / 58;
+      captureFlag = 0;
+      __HAL_TIM_SET_CAPTUREPOLARITY(&htim3, TIM_CHANNEL_1, TIM_INPUTCHANNELPOLARITY_RISING);
+      __HAL_TIM_DISABLE_IT(&htim3, TIM_IT_CC1);
+    }
+  }
+}
+
+
+

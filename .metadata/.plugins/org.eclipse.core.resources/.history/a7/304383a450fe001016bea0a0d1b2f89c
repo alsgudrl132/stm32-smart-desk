@@ -1,0 +1,12 @@
+/*
+ * sr04.c
+ *
+ *  Created on: Jan 31, 2026
+ *      Author: min
+ */
+
+
+void sr04_trig(void)
+{
+	HAL_GPIO_WritePin(GPIOx, GPIO_Pin, PinState)
+}

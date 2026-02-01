@@ -1,0 +1,25 @@
+/*
+ * sr04.h
+ *
+ *  Created on: Jan 31, 2026
+ *      Author: min
+ */
+
+#ifndef INC_SR04_H_
+#define INC_SR04_H_
+
+
+
+#endif /* INC_SR04_H_ */
+
+
+#include "main.h"
+
+uint16_t IC_Value1;
+uint16_t IC_Value2;
+uint16_t echoTime;
+uint8_t captureFlag;
+uint8_t distance;
+void sr04_trig(void);
+void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim);
+

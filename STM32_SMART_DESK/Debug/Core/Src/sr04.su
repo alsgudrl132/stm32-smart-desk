@@ -1,0 +1,4 @@
+../Core/Src/sr04.c:9:6:sr04_init	16	static
+../Core/Src/sr04.c:21:6:sr04_trigger	16	static
+../Core/Src/sr04.c:28:6:sr04_read_distance	16	static
+../Core/Src/sr04.c:52:6:sr04_get_status	16	static

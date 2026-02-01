@@ -1,0 +1,10 @@
+11:44:41 **** Incremental Build of configuration Debug for project STM32_SMART_DESK ****
+make -j15 all 
+arm-none-eabi-size  STM32_SMART_DESK.elf 
+   text	   data	    bss	    dec	    hex	filename
+  20980	    104	   2232	  23316	   5b14	STM32_SMART_DESK.elf
+Finished building: default.size.stdout
+ 
+
+11:44:42 Build Finished. 0 errors, 0 warnings. (took 243ms)
+
